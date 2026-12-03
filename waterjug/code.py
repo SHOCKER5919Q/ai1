@@ -1,20 +1,12 @@
 from collections import deque
 
-a, b, t = map(int, input("Enter jug1, jug2, target: ").split())
+q, seen = deque([[(0, 0)]]), {(0, 0)}
+while q:
+    path = q.popleft(); x, y = path[-1]
+    if x == 2: break
+    p, r = min(x, 3-y), min(y, 4-x)
+    for s in [(4, y), (x, 3), (0, y), (x, 0), (x-p, y+p), (x+r, y-r)]:
+        if s not in seen: seen.add(s); q.append(path + [s])
 
-def nxt(x, y):
-    p, q = min(x, b-y), min(y, a-x)
-    return [((a,y),"Fill jug1"), ((x,b),"Fill jug2"), ((0,y),"Empty jug1"),
-            ((x,0),"Empty jug2"), ((x-p,y+p),"Pour 1->2"), ((x+q,y-q),"Pour 2->1")]
-
-Q, seen, path = deque([[((0,0), "Start")]]), {(0,0)}, None
-while Q:
-    p = Q.popleft()
-    if t in p[-1][0]: path = p; break
-    for s, m in nxt(*p[-1][0]):
-        if s not in seen: seen.add(s); Q.append(p + [(s, m)])
-
-if path:
-    for i, (s, m) in enumerate(path): print(i, s, "-", m)
-    print("Goal reached in", len(path)-1, "steps")
-else: print("No solution")
+print("(4L jug, 3L jug)")
+for i, s in enumerate(path): print("Step", i, ":", s)

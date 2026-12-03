@@ -1,0 +1,7 @@
+Enter image path: dog.jpg
+Detected: Labrador_retriever
+Result: Dog
+
+Enter image path: cat.jpg
+Detected: lynx
+Result: Cat

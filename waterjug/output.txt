@@ -1,7 +1,8 @@
-Enter jug1, jug2, target: 4 3 2
-0 (0, 0) - Start
-1 (0, 3) - Fill jug2
-2 (3, 0) - Pour 2->1
-3 (3, 3) - Fill jug2
-4 (4, 2) - Pour 2->1
-Goal reached in 4 steps
+(4L jug, 3L jug)
+Step 0 : (0, 0)
+Step 1 : (4, 0)
+Step 2 : (1, 3)
+Step 3 : (1, 0)
+Step 4 : (0, 1)
+Step 5 : (4, 1)
+Step 6 : (2, 3)

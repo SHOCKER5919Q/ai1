@@ -1,0 +1,7 @@
+Epoch 0 Error: 0.3632
+Epoch 2000 Error: 0.001
+Epoch 4000 Error: 0.0004
+Epoch 6000 Error: 0.0002
+Epoch 8000 Error: 0.0002
+Epoch 10000 Error: 0.0001
+Output: [0.01 0.99 0.99 0.01]

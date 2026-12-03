@@ -1,0 +1,2 @@
+Ask a question: What is artificial intelligence? Answer in 3 lines.
+AI: Artificial Intelligence (AI) refers to the simulation of human intelligence processes by computer systems, enabling them to perform tasks that typically require human intelligence, such as visual perception, speech recognition, decision-making, and learning without being explicitly programmed. AI involves developing algorithms and models that can process and analyze data, learn from experiences, and make decisions or take actions based on those decisions.
