@@ -1,0 +1,2 @@
+Probability of Head for Coin A: 0.797
+Probability of Head for Coin B: 0.52

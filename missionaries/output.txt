@@ -1,0 +1,13 @@
+Enter missionaries, cannibals, boat size: 3 3 2
+Trip 1: send 0M 2C -->   Left(3M,1C)  Right(0M,2C)
+Trip 2: send 0M 1C <--   Left(3M,2C)  Right(0M,1C)
+Trip 3: send 0M 2C -->   Left(3M,0C)  Right(0M,3C)
+Trip 4: send 0M 1C <--   Left(3M,1C)  Right(0M,2C)
+Trip 5: send 2M 0C -->   Left(1M,1C)  Right(2M,2C)
+Trip 6: send 1M 1C <--   Left(2M,2C)  Right(1M,1C)
+Trip 7: send 2M 0C -->   Left(0M,2C)  Right(3M,1C)
+Trip 8: send 0M 1C <--   Left(0M,3C)  Right(3M,0C)
+Trip 9: send 0M 2C -->   Left(0M,1C)  Right(3M,2C)
+Trip 10: send 0M 1C <--   Left(0M,2C)  Right(3M,1C)
+Trip 11: send 0M 2C -->   Left(0M,0C)  Right(3M,3C)
+Solved in 11 trips

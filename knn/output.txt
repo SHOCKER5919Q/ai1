@@ -1,0 +1,9 @@
+Enter K: 3
+Enter value: 3.2
+Enter value: 3.6
+Enter value: 4.8
+Enter value: 5.3
+Flower belongs to: Iris-setosa
+
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but KNeighborsClassifier was fitted with feature names
+  warnings.warn(
