@@ -1,1 +1,1 @@
-Final Hyp: ['Sunny', 'Warm', '?', 'Strong', '?', '?']
+Final Hypothesis: ['Sunny', 'Warm', '?', 'Strong', '?', '?']

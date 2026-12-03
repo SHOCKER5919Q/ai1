@@ -1,0 +1,19 @@
+Start (9 nums, 0=blank): 1 2 3 4 0 6 7 5 8
+Goal  (9 nums, 0=blank): 1 2 3 4 5 6 7 8 0
+Depth 0: goal not found
+Depth 1: goal not found
+
+IDDFS: goal found at depth 2
+
+[[1 2 3]
+ [4 0 6]
+ [7 5 8]] 
+
+[[1 2 3]
+ [4 5 6]
+ [7 0 8]] 
+
+[[1 2 3]
+ [4 5 6]
+ [7 8 0]] 
+
