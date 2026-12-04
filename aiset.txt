@@ -1,0 +1,928 @@
+AI LAB - SET-WISE QUESTIONS, CODES AND SAMPLE OUTPUTS
+
+======================================================================
+SET-1
+======================================================================
+
+Q1. Write a program to solve the Missionaries and Cannibals Problem using BFS. Consider three missionaries and three cannibals who must cross a river using a boat that can carry a maximum of two people.
+
+--- Code ---
+from collections import deque
+
+ok = lambda m, c: 0 <= m <= 3 and 0 <= c <= 3 and (m == 0 or m >= c) and (m == 3 or m <= c)
+q, seen = deque([[(3, 3, 1)]]), {(3, 3, 1)}
+while q:
+    p = q.popleft(); m, c, s = p[-1]
+    if (m, c, s) == (0, 0, 0): break
+    for dm, dc in [(1,0),(2,0),(0,1),(0,2),(1,1)]:
+        t = (m-dm, c-dc, 0) if s else (m+dm, c+dc, 1)
+        if ok(t[0], t[1]) and t not in seen:
+            seen.add(t); q.append(p + [t])
+print(*p, sep="\n")
+print("Solved in", len(p)-1, "trips")
+
+--- Output ---
+(3, 3, 1)
+(3, 1, 0)
+(3, 2, 1)
+(3, 0, 0)
+(3, 1, 1)
+(1, 1, 0)
+(2, 2, 1)
+(0, 2, 0)
+(0, 3, 1)
+(0, 1, 0)
+(1, 1, 1)
+(0, 0, 0)
+Solved in 11 trips
+
+----------------------------------------------------------------------
+
+Q2. Write a program to implement BFS and display the path from start node to Goal node.
+
+--- Code ---
+from collections import deque
+import numpy as np
+
+S = tuple(map(int, (input("Start (9 nums, 0=blank): ") or "1 2 3 4 0 6 7 5 8").split()))
+G = tuple(map(int, (input("Goal  (9 nums, 0=blank): ") or "1 2 3 4 5 6 7 8 0").split()))
+
+def nbrs(s):
+    i = s.index(0)
+    for j in (i+3, i-3, i+1, i-1):
+        if 0 <= j < 9 and (abs(i-j) == 3 or i//3 == j//3):
+            l = list(s); l[i], l[j] = l[j], l[i]; yield tuple(l)
+
+q, seen = deque([[S]]), {S}
+while q:
+    p = q.popleft()
+    if p[-1] == G: break
+    for x in nbrs(p[-1]):
+        if x not in seen: seen.add(x); q.append(p + [x])
+
+print(f"\nBFS: goal found in {len(p)-1} moves\n")
+for s in p: print(np.array(s).reshape(3, 3), "\n")
+
+--- Output ---
+Start (9 nums, 0=blank): 1 2 3 4 0 6 7 5 8
+Goal  (9 nums, 0=blank): 1 2 3 4 5 6 7 8 0
+
+BFS: goal found in 2 moves
+
+[[1 2 3]
+ [4 0 6]
+ [7 5 8]] 
+
+[[1 2 3]
+ [4 5 6]
+ [7 0 8]] 
+
+[[1 2 3]
+ [4 5 6]
+ [7 8 0]]
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-2
+======================================================================
+
+Q1. Write a program to implement the Alpha-Beta Pruning algorithm for a given game tree and determine the optimal move for the maximizing player.
+
+--- Code ---
+from math import inf, log2
+
+def ab(i, d, mx, a=-inf, b=inf):
+    if d == 0: return V[i]
+    for k in (0, 1):
+        v = ab(2*i+k, d-1, not mx, a, b)
+        a, b = (max(a, v), b) if mx else (a, min(b, v))
+        if b <= a: break
+    return a if mx else b
+
+V = list(map(int, input("Leaves: ").split()))
+D = int(log2(len(V)))
+c = [ab(0, D-1, False), ab(1, D-1, False)]
+print("Optimal value:", max(c), "| Best move: branch", c.index(max(c)) + 1)
+
+--- Output ---
+Leaves: 3 5 6 9 1 2 0 -1
+Optimal value: 5 | Best move: branch 1
+
+----------------------------------------------------------------------
+
+Q2. Implement a machine-learning program using a Perceptron to implement the AND logic gate and draw the network.
+
+--- Code ---
+# AND Gate using ANN
+
+def step_function(z):
+    if z >= 0:
+        return 1
+    else:
+        return 0
+
+
+# Weights and bias
+w1 = 1
+w2 = 1
+b = -1.5
+
+# AND gate input combinations
+inputs = [
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+]
+
+print("x1  x2  Output")
+
+for x1, x2 in inputs:
+    # Weighted sum
+    z = x1 * w1 + x2 * w2 + b
+
+    # Activation
+    output = step_function(z)
+
+    print(x1, " ", x2, " ", output)
+
+--- Output ---
+x1  x2  Output
+0   0   0
+0   1   0
+1   0   0
+1   1   1
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-3
+======================================================================
+
+Q1. Write a machine-learning program using a Perceptron to implement the AND logic gate and draw the network.
+
+--- Code ---
+# AND Gate using ANN
+
+def step_function(z):
+    if z >= 0:
+        return 1
+    else:
+        return 0
+
+
+# Weights and bias
+w1 = 1
+w2 = 1
+b = -1.5
+
+# AND gate input combinations
+inputs = [
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+]
+
+print("x1  x2  Output")
+
+for x1, x2 in inputs:
+    # Weighted sum
+    z = x1 * w1 + x2 * w2 + b
+
+    # Activation
+    output = step_function(z)
+
+    print(x1, " ", x2, " ", output)
+
+--- Output ---
+x1  x2  Output
+0   0   0
+0   1   0
+1   0   0
+1   1   1
+
+----------------------------------------------------------------------
+
+Q2. Write a program to solve the 8-Queens Problem using the Backtracking algorithm, ensuring that no two queens attack each other.
+
+--- Code ---
+from itertools import permutations
+N = int(input("Enter board size (N): "))
+S = [list(p) for p in permutations(range(N))
+     if len({r+c for r, c in enumerate(p)}) == len({r-c for r, c in enumerate(p)}) == N]
+if S:
+    print("Positions:", S[0], "\n")
+    for r in S[0]: print(*('Q' if c == r else '.' for c in range(N)))
+    print("\nTotal solutions:", len(S))
+else: print("No solution")
+
+--- Output ---
+Enter board size (N): 8
+Positions: [0, 4, 7, 5, 2, 6, 1, 3]
+
+Q . . . . . . .
+. . . . Q . . .
+. . . . . . . Q
+. . . . . Q . .
+. . Q . . . . .
+. . . . . . Q .
+. Q . . . . . .
+. . . Q . . . .
+
+Total solutions: 92
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-4
+======================================================================
+
+Q1. Write a Program to implement Decision Tree Classifier for the salaries dataset.
+
+--- Code ---
+import pandas as pd, matplotlib.pyplot as plt
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+
+df = pd.read_csv("salaries.csv").apply(lambda c: c.astype('category').cat.codes)
+X, y = df.iloc[:, :3], df.iloc[:, 3]
+m = DecisionTreeClassifier(max_depth=3).fit(X, y)
+print("Accuracy:", m.score(X, y))
+plot_tree(m, feature_names=X.columns, class_names=['<=100k', '>100k'], filled=True); plt.show()
+
+--- Output ---
+Accuracy: 0.9375
+[Output is a plot window - see output.png in the repo]
+
+----------------------------------------------------------------------
+
+Q2. Write a program to find the optimal sequence of moves required to transform a given initial 8-puzzle configuration into the goal configuration.
+
+--- Code ---
+import heapq
+
+s = tuple(map(int, input("Enter start state row-wise (0 = blank): ").split()))
+G = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+h = lambda b: sum(abs(i//3-(v-1)//3) + abs(i%3-(v-1)%3) for i, v in enumerate(b) if v)
+
+if sum(x > y for i, x in enumerate(s) if x for y in s[i+1:] if y) % 2:
+    print("Not solvable"); exit()
+
+Q, seen = [(h(s), [s])], set()
+while Q:
+    f, p = heapq.heappop(Q); b = p[-1]
+    if b == G: break
+    if b in seen: continue
+    seen.add(b); i = b.index(0)
+    for j in (i-3, i+3, i-1, i+1):
+        if 0 <= j < 9 and (j//3 == i//3 or j%3 == i%3):
+            n = list(b); n[i], n[j] = n[j], n[i]
+            heapq.heappush(Q, (len(p) + h(n), p + [tuple(n)]))
+
+for k, b in enumerate(p):
+    print("Step", k); [print(*('_' if v == 0 else v for v in b[r:r+3])) for r in (0, 3, 6)]
+print("Solved in", len(p)-1, "moves")
+
+--- Output ---
+Enter start state row-wise (0 = blank): 4 1 3 0 2 6 7 5 8
+Step 0
+4 1 3
+_ 2 6
+7 5 8
+Step 1
+_ 1 3
+4 2 6
+7 5 8
+Step 2
+1 _ 3
+4 2 6
+7 5 8
+Step 3
+1 2 3
+4 _ 6
+7 5 8
+Step 4
+1 2 3
+4 5 6
+7 _ 8
+Step 5
+1 2 3
+4 5 6
+7 8 _
+Solved in 5 moves
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-5
+======================================================================
+
+Q1. Write a program for implementation of IDDFS and display the depth and path from start node to Goal node.
+
+--- Code ---
+import numpy as np
+
+S = tuple(map(int, (input("Start (9 nums, 0=blank): ") or "1 2 3 4 0 6 7 5 8").split()))
+G = tuple(map(int, (input("Goal  (9 nums, 0=blank): ") or "1 2 3 4 5 6 7 8 0").split()))
+
+def nbrs(s):
+    i = s.index(0)
+    for j in (i+3, i-3, i+1, i-1):
+        if 0 <= j < 9 and (abs(i-j) == 3 or i//3 == j//3):
+            l = list(s); l[i], l[j] = l[j], l[i]; yield tuple(l)
+
+for limit in range(31):
+    q = [[S]]
+    while q:
+        p = q.pop()
+        if p[-1] == G: break
+        if len(p) <= limit:
+            for x in nbrs(p[-1]):
+                if x not in p: q.append(p + [x])
+    else:
+        print(f"Depth {limit}: goal not found"); continue
+    break
+
+print(f"\nIDDFS: goal found at depth {len(p)-1}\n")
+for s in p: print(np.array(s).reshape(3, 3), "\n")
+
+--- Output ---
+Start (9 nums, 0=blank): 1 2 3 4 0 6 7 5 8
+Goal  (9 nums, 0=blank): 1 2 3 4 5 6 7 8 0
+Depth 0: goal not found
+Depth 1: goal not found
+
+IDDFS: goal found at depth 2
+
+[[1 2 3]
+ [4 0 6]
+ [7 5 8]] 
+
+[[1 2 3]
+ [4 5 6]
+ [7 0 8]] 
+
+[[1 2 3]
+ [4 5 6]
+ [7 8 0]]
+
+----------------------------------------------------------------------
+
+Q2. Develop a machine learning program using a Multi-Layer Feed Forward Neural Network (MLFFNN) to train the model with suitable input data and predict the output.
+
+--- Code ---
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+
+X, y = load_iris(return_X_y=True)
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=.2, random_state=42)
+
+model = MLPClassifier(hidden_layer_sizes=(10, 10), max_iter=1000, random_state=42).fit(Xtr, ytr)
+
+print("Accuracy:", model.score(Xte, yte))
+print("Predicted:", model.predict(Xte[:10]))
+print("Actual   :", yte[:10])
+
+--- Output ---
+Accuracy: 0.9333333333333333
+Predicted: [1 0 2 1 1 0 1 2 2 1]
+Actual   : [1 0 2 1 1 0 1 2 1 1]
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-6
+======================================================================
+
+Q1. Write a program to solve the Water Jug Problem using the state-space search technique. Consider two jugs of capacities 4 litres and 3 litres and obtain exactly 2 litres of water in the 4-litre jug.
+
+--- Code ---
+from collections import deque
+
+q, seen = deque([[(0, 0)]]), {(0, 0)}
+while q:
+    path = q.popleft(); x, y = path[-1]
+    if x == 2: break
+    p, r = min(x, 3-y), min(y, 4-x)
+    for s in [(4, y), (x, 3), (0, y), (x, 0), (x-p, y+p), (x+r, y-r)]:
+        if s not in seen: seen.add(s); q.append(path + [s])
+
+print("(4L jug, 3L jug)")
+for i, s in enumerate(path): print("Step", i, ":", s)
+
+--- Output ---
+(4L jug, 3L jug)
+Step 0 : (0, 0)
+Step 1 : (4, 0)
+Step 2 : (1, 3)
+Step 3 : (1, 0)
+Step 4 : (0, 1)
+Step 5 : (4, 1)
+Step 6 : (2, 3)
+
+----------------------------------------------------------------------
+
+Q2. Write a program to implement k-Nearest Neighbor algorithm to classify the iris dataset.
+
+--- Code ---
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+df = pd.read_csv("/content/Iris.csv")
+X = df.iloc[:, :4]
+y = df["Species"]
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=.2, random_state=42
+)
+k = int(input("Enter K: "))
+m = KNeighborsClassifier(k)
+m.fit(Xtr, ytr)
+x = [float(input("Enter value: ")) for _ in range(4)]
+print("Flower belongs to:", m.predict([x])[0])
+
+--- Output ---
+Enter K: 3
+Enter value: 3.2
+Enter value: 3.6
+Enter value: 4.8
+Enter value: 5.3
+Flower belongs to: Iris-setosa
+
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does
+not have valid feature names, but KNeighborsClassifier was fitted with feature names
+  warnings.warn(
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-7
+======================================================================
+
+Q1. Write a Genetic algorithm program to Place 8 queens on an 8×8 chessboard such that no two queens attack each other from 10 population generated by the system.
+   Input any population: [0, 4, 7, 5, 2, 6, 1, 3]
+   Expected outcome: Print the positions as well along with Fitness score: 28
+
+--- Code ---
+import random, itertools
+N, P = 8, 100
+C = list(itertools.combinations(range(N), 2))
+f = lambda b: sum(b[i] != b[j] and abs(i-j) != abs(b[i]-b[j]) for i, j in C)
+
+pop = [[0, 4, 7, 5, 2, 6, 1, 3]] + [random.sample(range(N), N) for _ in range(P-1)]
+
+while max(map(f, pop)) < len(C):
+    pop = sorted(pop, key=f, reverse=True)[:P//2]
+    for _ in range(P - len(pop)):
+        a, b = random.sample(pop, 2); p = random.randint(1, N-1)
+        c = a[:p] + b[p:]
+        i, j = random.sample(range(N), 2)
+        if random.random() < .3: c[i], c[j] = c[j], c[i]
+        pop.append(c)
+
+b = max(pop, key=f)
+print("Positions:", b, "\n")
+for r in b: print(*('Q' if c == r else '.' for c in range(N)))
+print("\nFitness score :", f(b))
+
+--- Output ---
+Positions: [0, 4, 7, 5, 2, 6, 1, 3]
+
+Q . . . . . . .
+. . . . Q . . .
+. . . . . . . Q
+. . . . . Q . .
+. . Q . . . . .
+. . . . . . Q .
+. Q . . . . . .
+. . . Q . . . .
+
+Fitness score : 28
+
+----------------------------------------------------------------------
+
+Q2. Write a Program to implement k-Means algorithm for the iris dataset.
+
+--- Code ---
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+df = sns.load_dataset('iris')
+X = df[['petal_length', 'petal_width']]
+model = KMeans(n_clusters=3, random_state=42, n_init=10)
+df['Cluster'] = model.fit_predict(X)
+plt.scatter(df['petal_length'], df['petal_width'], c=df['Cluster'])
+plt.xlabel('Petal Length')
+plt.ylabel('Petal Width')
+plt.title('K-Means Clustering')
+plt.show()
+
+--- Output ---
+[Output is a plot window - see output.png in the repo]
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-8
+======================================================================
+
+Q1. Write a machine learning program to implement Locally weighted Regression.
+
+--- Code ---
+import seaborn as sns
+import numpy as np
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset('tips')
+X, y = df.total_bill.values, df.tip.values
+
+def lwr(x, tau=5):
+    W = np.exp(-(X-x)**2/(2*tau**2))
+    A = np.c_[np.ones(len(X)), X]
+    t = np.linalg.pinv(A.T @ np.diag(W) @ A) @ A.T @ np.diag(W) @ y
+    return t[0] + t[1]*x
+
+xx = np.linspace(X.min(), X.max(), 100)
+yy = [lwr(x) for x in xx]
+
+plt.scatter(X, y)
+plt.plot(xx, yy)
+plt.xlabel('Total Bill')
+plt.ylabel('Tip')
+plt.title('Locally Weighted Regression')
+plt.show()
+
+--- Output ---
+[Output is a plot window - see output.png in the repo]
+
+----------------------------------------------------------------------
+
+Q2. Write a machine-learning program using a Perceptron to implement the OR logic gate and draw the network.
+
+--- Code ---
+# OR Gate using ANN
+
+def step_function(z):
+    if z >= 0:
+        return 1
+    else:
+        return 0
+
+
+# Weights and bias
+w1 = 1
+w2 = 1
+b = -0.5
+
+# OR gate input combinations
+inputs = [
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+]
+
+print("x1  x2  Output")
+
+for x1, x2 in inputs:
+    # Weighted sum
+    z = x1 * w1 + x2 * w2 + b
+
+    # Activation
+    output = step_function(z)
+
+    print(x1, " ", x2, " ", output)
+
+--- Output ---
+x1  x2  Output
+0   0   0
+0   1   1
+1   0   1
+1   1   1
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-9
+======================================================================
+
+Q1. Write a Python program that accepts a question or prompt from the user and generates a meaningful response using a Generative AI model.
+
+--- Code ---
+from transformers import pipeline
+
+bot = pipeline("text-generation", model="Qwen/Qwen2.5-0.5B-Instruct")
+
+q = input("Ask a question: ")
+reply = bot([{"role": "user", "content": q}], max_new_tokens=200)
+print("AI:", reply[0]["generated_text"][-1]["content"])
+
+--- Output ---
+Ask a question: What is artificial intelligence? Answer in 3 lines.
+AI: Artificial Intelligence (AI) refers to the simulation of human intelligence processes by computer systems, enabling them to perform tasks that typically require human intelligence, such as visual perception, speech recognition, decision-making, and learning without being explicitly programmed. AI involves developing algorithms and models that can process and analyze data, learn from experiences, and make decisions or take actions based on those decisions.
+
+----------------------------------------------------------------------
+
+Q2. Write a machine-learning program using a Perceptron to implement the OR logic gate and draw the network.
+
+--- Code ---
+# OR Gate using ANN
+
+def step_function(z):
+    if z >= 0:
+        return 1
+    else:
+        return 0
+
+
+# Weights and bias
+w1 = 1
+w2 = 1
+b = -0.5
+
+# OR gate input combinations
+inputs = [
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+]
+
+print("x1  x2  Output")
+
+for x1, x2 in inputs:
+    # Weighted sum
+    z = x1 * w1 + x2 * w2 + b
+
+    # Activation
+    output = step_function(z)
+
+    print(x1, " ", x2, " ", output)
+
+--- Output ---
+x1  x2  Output
+0   0   0
+0   1   1
+1   0   1
+1   1   1
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-10
+======================================================================
+
+Q1. Write a program to implement the Tic-Tac-Toe game using the Minimax algorithm, where a human player competes against an AI player.
+
+--- Code ---
+W = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+b = list("123456789")
+
+def show():
+    for r in (0, 3, 6): print(*b[r:r+3])
+
+def win(p):
+    return any(all(b[i] == p for i in w) for w in W)
+
+def free():
+    return [i for i in range(9) if b[i] not in "XO"]
+
+def mm(mx):
+    if win('O'): return 1, 0
+    if win('X'): return -1, 0
+    if not free(): return 0, 0
+    s = []
+    for i in free():
+        c = b[i]
+        b[i] = 'O' if mx else 'X'
+        s.append((mm(not mx)[0], i))
+        b[i] = c
+    return max(s) if mx else min(s)
+
+while free():
+    show()
+    m = int(input("Move 1-9: ")) - 1
+    if m not in free(): continue
+    b[m] = 'X'
+    if win('X') or not free(): break
+    b[mm(True)[1]] = 'O'
+    if win('O'): break
+
+show()
+print("You win!" if win('X') else "AI wins!" if win('O') else "Draw!")
+
+--- Output ---
+1 2 3
+4 5 6
+7 8 9
+Move 1-9: 5
+1 2 3
+4 X 6
+7 8 O
+Move 1-9: 1
+X 2 3
+4 X 6
+O 8 O
+Move 1-9: 8
+X O 3
+4 X 6
+O X O
+Move 1-9: 6
+X O 3
+O X X
+O X O
+Move 1-9: 3
+X O X
+O X X
+O X O
+Draw!
+
+----------------------------------------------------------------------
+
+Q2. Write a machine learning program to calculate the Error of the feed forward network and updates the weights using the back propagation.
+
+--- Code ---
+import numpy as np
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+y = np.array([[0], [1], [1], [0]])
+
+np.random.seed(0)
+W1, b1 = np.random.rand(2, 4), np.zeros(4)
+W2, b2 = np.random.rand(4, 1), np.zeros(1)
+sig = lambda z: 1 / (1 + np.exp(-z))
+
+for epoch in range(10001):
+    h = sig(X @ W1 + b1)                # feed forward
+    o = sig(h @ W2 + b2)
+    error = y - o                       # error
+    d2 = error * o * (1 - o)            # back propagation
+    d1 = d2 @ W2.T * h * (1 - h)
+    W2 += h.T @ d2; b2 += d2.sum(0)     # update weights
+    W1 += X.T @ d1; b1 += d1.sum(0)
+    if epoch % 2000 == 0: print("Epoch", epoch, "Error:", round(np.mean(error**2), 4))
+
+print("Output:", o.round(2).ravel())
+
+--- Output ---
+Epoch 0 Error: 0.3632
+Epoch 2000 Error: 0.001
+Epoch 4000 Error: 0.0004
+Epoch 6000 Error: 0.0002
+Epoch 8000 Error: 0.0002
+Epoch 10000 Error: 0.0001
+Output: [0.01 0.99 0.99 0.01]
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-11
+======================================================================
+
+Q1. Write a program for implementation of DFS and display the path from start node to Goal node.
+
+--- Code ---
+import numpy as np
+
+S = tuple(map(int, (input("Start (9 nums, 0=blank): ") or "1 2 3 4 0 6 7 5 8").split()))
+G = tuple(map(int, (input("Goal  (9 nums, 0=blank): ") or "1 2 3 4 5 6 7 8 0").split()))
+
+def nbrs(s):
+    i = s.index(0)
+    for j in (i+3, i-3, i+1, i-1):
+        if 0 <= j < 9 and (abs(i-j) == 3 or i//3 == j//3):
+            l = list(s); l[i], l[j] = l[j], l[i]; yield tuple(l)
+
+q = [[S]]
+while q:
+    p = q.pop()
+    if p[-1] == G: break
+    for x in nbrs(p[-1]):
+        if x not in p: q.append(p + [x])
+
+print(f"\nDFS: goal found, path length {len(p)-1} moves\n")
+for s in p[:3] + p[-3:]: print(np.array(s).reshape(3, 3), "\n")
+
+--- Output ---
+Start (9 nums, 0=blank): 1 2 3 4 0 6 7 5 8
+Goal  (9 nums, 0=blank): 1 2 3 4 5 6 7 8 0
+
+DFS: goal found, path length 2602 moves
+
+[[1 2 3]
+ [4 0 6]
+ [7 5 8]] 
+
+[[1 2 3]
+ [0 4 6]
+ [7 5 8]] 
+
+[[0 2 3]
+ [1 4 6]
+ [7 5 8]] 
+
+[[1 2 0]
+ [4 5 3]
+ [7 8 6]] 
+
+[[1 2 3]
+ [4 5 0]
+ [7 8 6]] 
+
+[[1 2 3]
+ [4 5 6]
+ [7 8 0]]
+
+----------------------------------------------------------------------
+
+Q2. Develop a program for CNN-based image classification system to identify whether an uploaded image contains a cat or a dog.
+
+--- Code ---
+import tensorflow as tf
+n, u = tf.keras.applications.mobilenet_v2, tf.keras.utils
+
+model = n.MobileNetV2(weights="imagenet")
+img = u.img_to_array(u.load_img(input("Enter image path: "), target_size=(224, 224)))
+p = model.predict(n.preprocess_input(img[None]), verbose=0)
+
+print("Detected:", n.decode_predictions(p, 1)[0][0][1])
+print("Result:", "Dog" if p[0, 151:269].sum() > p[0, 281:294].sum() else "Cat")
+
+--- Output ---
+Enter image path: dog.jpg
+Detected: Labrador_retriever
+Result: Dog
+
+Enter image path: cat.jpg
+Detected: lynx
+Result: Cat
+
+----------------------------------------------------------------------
+
+======================================================================
+SET-12
+======================================================================
+
+Q1. Write the FIND-S algorithm for finding the most specific hypothesis based on a Enjoy sport dataset of training data samples.
+
+--- Code ---
+import pandas as pd
+
+df = pd.read_csv('enjoysport.csv')
+pos = df[df['EnjoySport'] == 'Yes'].iloc[:, :-1]
+hypothesis = [c.iloc[0] if c.nunique() == 1 else '?' for _, c in pos.items()]
+
+print("Final Hypothesis:", hypothesis)
+
+--- Output ---
+Final Hypothesis: ['Sunny', 'Warm', '?', 'Strong', '?', '?']
+
+----------------------------------------------------------------------
+
+Q2. Implement BFS to solve the classic 8-Puzzle problem (or optionally a simpler graph). Given a start state and a goal state, output the sequence of moves and the path.
+   Start: 1 2 3 / 4 0 6 / 7 5 8    Goal: 1 2 3 / 4 5 6 / 7 8 0
+
+--- Code ---
+from collections import deque
+import numpy as np
+
+S = tuple(map(int, (input("Start (9 nums, 0=blank): ") or "1 2 3 4 0 6 7 5 8").split()))
+G = tuple(map(int, (input("Goal  (9 nums, 0=blank): ") or "1 2 3 4 5 6 7 8 0").split()))
+
+def nbrs(s):
+    i = s.index(0)
+    for j in (i+3, i-3, i+1, i-1):
+        if 0 <= j < 9 and (abs(i-j) == 3 or i//3 == j//3):
+            l = list(s); l[i], l[j] = l[j], l[i]; yield tuple(l)
+
+q, seen = deque([[S]]), {S}
+while q:
+    p = q.popleft()
+    if p[-1] == G: break
+    for x in nbrs(p[-1]):
+        if x not in seen: seen.add(x); q.append(p + [x])
+
+print(f"\nBFS: goal found in {len(p)-1} moves\n")
+for s in p: print(np.array(s).reshape(3, 3), "\n")
+
+--- Output ---
+Start (9 nums, 0=blank): 1 2 3 4 0 6 7 5 8
+Goal  (9 nums, 0=blank): 1 2 3 4 5 6 7 8 0
+
+BFS: goal found in 2 moves
+
+[[1 2 3]
+ [4 0 6]
+ [7 5 8]] 
+
+[[1 2 3]
+ [4 5 6]
+ [7 0 8]] 
+
+[[1 2 3]
+ [4 5 6]
+ [7 8 0]]
+
+----------------------------------------------------------------------
+
